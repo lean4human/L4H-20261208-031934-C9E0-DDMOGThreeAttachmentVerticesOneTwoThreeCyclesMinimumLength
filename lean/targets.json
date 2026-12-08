@@ -24,6 +24,30 @@
           "value": "确定恰有三个连接点时，循环个数分别为一、二、三的最小公用循环长度。三种情形均由含十二个循环顶点的构造达到下界，平衡约束给出了对所有底图阶都成立的尖锐下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Exactly three incident sites forces n ≥ 3. L = 3 is allowed by the model and excluded by the bound for each selected p. Values L < 3 are outside the cycle definition. All eligible lengths below each asserted minimum are ruled out by pL ≥ 12.",
+        "correspondence": {
+          "conclusion": "The three IsLeast assertions give both attainment and minimality at 12, 6 and 4.",
+          "correspondence": "The two frozen readings agree on the parameter restriction. The Lean cycle positions, signed differences and actual-label balance characterize Definition 1.5 with the unshifted join.",
+          "definitions": "Definitions 1.1–1.2 give incoming-minus-outgoing weights and consecutive positive DDM labels. Definition 1.5 uses the unshifted join from Definition 1.4 to count exactly the incident base vertices.",
+          "hypotheses": "Fix s = 3, p ∈ {1,2,3}, and L ≥ 3. Require a finite DDM base of some order and consecutive labels on all p disjoint directed cycles.",
+          "reviewer": "site-review-w4O8FvsHPKlOAiqonBnXN9jQ-ccf-Dp2otpZCYQIEBQ",
+          "scope": "The three cycle counts at exactly three sites under the unshifted weighted sum. Theorem 2.1 supplies the length-six upper bound at p = 2 and the TrureTuring statement completes this restriction.",
+          "source_statement": "Question 1.10, arXiv:2611.10196v1, §1.2, #S1.Thmtheorem10, asks for the minimum L at positive p and s."
+        },
+        "dependencies": "The frozen target imports Mathlib. The adapter imports the fixed TrureTuring graph correspondence and threeNode_minimum_lengths and compiles with Lean 4.35.0. Its axioms are propext, Classical.choice and Quot.sound.",
+        "domains": "Natural p and L with the selected positive p values and L ≥ 3. The base order n is natural. Signed weights and consecutive offsets are integers.",
+        "evidence": {
+          "audit_sha256": "e8474b420b07e77e3308182dc879fa1b898fa6d1788d8bb07573cf6856e6b0f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab6d3b811bb3f220de89ac729c8cae69c3372943a8d2413e5e9c6e4f1f548dd0"
+        },
+        "nonvacuity": "Independent arithmetic verifies the cyclic labelings for (p,L,n) = (1,12,5), (2,6,4), (3,4,3) and confirms every weight of each joined graph is zero.",
+        "preparer": "site-publication-01f8dbda3d7795b1fac6bd2648f539ab7df9350e",
+        "reviewer": "site-review-w4O8FvsHPKlOAiqonBnXN9jQ-ccf-Dp2otpZCYQIEBQ",
+        "source_sha256": "b751d746f31b51609d08e951b121c2dc48581ed947d38fd4da2ce7706e3f1cd1",
+        "target_digest": "0661e471c5b2edbc328c2777300d825386a343eba20d4ccb889df701800ca3da"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "01f8dbda3d7795b1fac6bd2648f539ab7df9350e",
         "sha256": "b751d746f31b51609d08e951b121c2dc48581ed947d38fd4da2ce7706e3f1cd1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0661e471c5b2edbc328c2777300d825386a343eba20d4ccb889df701800ca3da"
     }
   }

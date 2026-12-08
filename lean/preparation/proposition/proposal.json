@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $p\\in\\{1,2,3\\}$, take the disjoint union of $p$ directed cycles of common length $L\\ge 3$.",
+      "id": "cycle-domain",
+      "lean_fragment": "abbrev ThreeNodeOrnament.Positions (p L : ℕ) := Fin p × Fin L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cycle vertices are labeled bijectively by",
+      "id": "base-and-labels",
+      "lean_fragment": "Set.BijOn offset Set.univ\n        (Set.Icc (1 : ℤ) (Fintype.card (ThreeNodeOrnament.Positions p L) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An internal weight $+a$ adds an arc from the cycle vertex to the base vertex labeled $a$, and $-a$ adds the reverse arc. Every nonzero magnitude must be at most $n$. Exactly three magnitudes are used,",
+      "id": "weights-and-sites",
+      "lean_fragment": "(ThreeNodeOrnament.attachmentLabels offset).card = 3 ∧\n      ∀ a ∈ ThreeNodeOrnament.attachmentLabels offset,\n        a ≤ (n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each one the sums of the actual cycle labels in the two signed classes must agree.",
+      "id": "signed-balance",
+      "lean_fragment": "ThreeNodeOrnament.labelSum n offset a = ThreeNodeOrnament.labelSum n offset (-a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The claimed values for $p=1,2,3$ are $12,6,4$, respectively. Prove that each length is attained and every feasible length in its case is at least that value.",
+      "id": "least-lengths",
+      "lean_fragment": "IsLeast (ThreeNodeOrnament.feasibleLengths 1) 12 ∧\n    IsLeast (ThreeNodeOrnament.feasibleLengths 2) 6 ∧\n    IsLeast (ThreeNodeOrnament.feasibleLengths 3) 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01f8dbda3d7795b1fac6bd2648f539ab7df9350e",
+  "reading": {
+    "en": {
+      "contribution": "The three sharp minima are 12, 6 and 4. Each is attained with twelve cycle vertices. The lower bound ranges over all base orders.",
+      "credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10 in arXiv:2611.10196v1. Theorem 2.1 provides the two-cycle length-six construction. Corollary 2.3 determines the four-cycle case. TrureTuring proves the three exact minima in the pinned declaration threeNode_minimum_lengths.",
+      "motivation": "Determine the least common length of one, two or three directed cycles attached at three base vertices.",
+      "statement": "For each $p\\in\\{1,2,3\\}$, take the disjoint union of $p$ directed cycles of common length $L\\ge 3$. It is feasible if it can be attached by the unshifted weighted sum to some finite difference distance magic oriented graph with exactly three base vertices incident to the added arcs, and the combined labeling is difference distance magic. Determine the least feasible $L$ in each case. The claimed values for $p=1,2,3$ are $12,6,4$, respectively. Prove that each length is attained and every feasible length in its case is at least that value.",
+      "title": "Minimum common cycle lengths with exactly three attachment vertices and one, two or three directed cycles"
+    },
+    "zh": {
+      "contribution": "三个最小值分别为 12、6、4，各由含十二个循环顶点的构造实现。下界覆盖所有底图阶。",
+      "credit": "Aceska、Lort、Ripperger 和 Wilcher 在 arXiv:2611.10196v1 问题 1.10 提问。定理 2.1 给出了两条长为六的循环的构造，推论 2.3 确定了四条循环的情形。TrureTuring 的固定定理 threeNode_minimum_lengths 给出本题三个最小值的完整证明。",
+      "motivation": "在底图恰有三个连接点时，求一条、两条或三条有向循环的最小公用长度。",
+      "statement": "对每个 $p\\in\\{1,2,3\\}$，取 $p$ 条顶点互不相交的有向循环，公用长度为 $L\\ge3$。若能以无平移加权和将它们接到某个有限差分距离魔术有向图上，使底图恰有三个顶点与新增弧关联，并且合并后的标号仍是差分距离魔术标号，则称该长度可行。求每种情形的最小可行长度。所求证的值对 $p=1,2,3$ 分别为 $12,6,4$。证明各值均可达到，并且对应情形下任何可行长度都至少为该值。",
+      "title": "恰有三个连接点且有一条、两条或三条有向循环时的最小公用循环长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-031934-C9E0-DDMOGThreeAttachmentVerticesOneTwoThreeCyclesMinimumLength",
+  "review_scope": {
+    "boundary_cases": "Exactly three incident sites forces n ≥ 3. L = 3 is allowed by the model and excluded by the bound for each selected p. Values L < 3 are outside the cycle definition. All eligible lengths below each asserted minimum are ruled out by pL ≥ 12.",
+    "correspondence": {
+      "conclusion": "The three IsLeast assertions give both attainment and minimality at 12, 6 and 4.",
+      "correspondence": "The two frozen readings agree on the parameter restriction. The Lean cycle positions, signed differences and actual-label balance characterize Definition 1.5 with the unshifted join.",
+      "definitions": "Definitions 1.1–1.2 give incoming-minus-outgoing weights and consecutive positive DDM labels. Definition 1.5 uses the unshifted join from Definition 1.4 to count exactly the incident base vertices.",
+      "hypotheses": "Fix s = 3, p ∈ {1,2,3}, and L ≥ 3. Require a finite DDM base of some order and consecutive labels on all p disjoint directed cycles.",
+      "reviewer": "site-review-w4O8FvsHPKlOAiqonBnXN9jQ-ccf-Dp2otpZCYQIEBQ",
+      "scope": "The three cycle counts at exactly three sites under the unshifted weighted sum. Theorem 2.1 supplies the length-six upper bound at p = 2 and the TrureTuring statement completes this restriction.",
+      "source_statement": "Question 1.10, arXiv:2611.10196v1, §1.2, #S1.Thmtheorem10, asks for the minimum L at positive p and s."
+    },
+    "dependencies": "The frozen target imports Mathlib. The adapter imports the fixed TrureTuring graph correspondence and threeNode_minimum_lengths and compiles with Lean 4.35.0. Its axioms are propext, Classical.choice and Quot.sound.",
+    "domains": "Natural p and L with the selected positive p values and L ≥ 3. The base order n is natural. Signed weights and consecutive offsets are integers.",
+    "nonvacuity": "Independent arithmetic verifies the cyclic labelings for (p,L,n) = (1,12,5), (2,6,4), (3,4,3) and confirms every weight of each joined graph is zero.",
+    "preparer": "site-publication-01f8dbda3d7795b1fac6bd2648f539ab7df9350e",
+    "reviewer": "site-review-w4O8FvsHPKlOAiqonBnXN9jQ-ccf-Dp2otpZCYQIEBQ",
+    "source_sha256": "b751d746f31b51609d08e951b121c2dc48581ed947d38fd4da2ce7706e3f1cd1",
+    "target_digest": "0661e471c5b2edbc328c2777300d825386a343eba20d4ccb889df701800ca3da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, Question 1.10 with s = 3 and p in {1, 2, 3}, under Definitions 1.4–1.5.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. Their Theorem 2.1 attains length six for two cycles with three attachment vertices. Corollary 2.3 determines the least length for four cycles with three attachment vertices. For the cases of one, two or three cycles, the fixed TrureTuring declaration threeNode_minimum_lengths establishes all three exact minima, including the lower bounds over every base order.",
+    "revision": "01f8dbda3d7795b1fac6bd2648f539ab7df9350e",
+    "sha256": "b751d746f31b51609d08e951b121c2dc48581ed947d38fd4da2ce7706e3f1cd1"
+  },
+  "source_digest": "b751d746f31b51609d08e951b121c2dc48581ed947d38fd4da2ce7706e3f1cd1",
+  "sources": {
+    "README.md": {
+      "sha256": "b751d746f31b51609d08e951b121c2dc48581ed947d38fd4da2ce7706e3f1cd1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev ThreeNodeOrnament.Positions (p L : ℕ) := Fin p × Fin L\n\n/-- The base order cancels in the incoming label minus the outgoing label. -/\ndef ThreeNodeOrnament.cycleWeight {p L : ℕ} [NeZero L]\n    (offset : ThreeNodeOrnament.Positions p L → ℤ)\n    (x : ThreeNodeOrnament.Positions p L) : ℤ :=\n  offset (x.1, x.2 - 1) - offset (x.1, x.2 + 1)\n\n/-- Each distinct nonzero absolute weight uses the base vertex with that label. -/\ndef ThreeNodeOrnament.attachmentLabels {p L : ℕ} [NeZero L]\n    (offset : ThreeNodeOrnament.Positions p L → ℤ) : Finset ℤ :=\n  (Finset.univ.image fun x => |ThreeNodeOrnament.cycleWeight offset x|).erase 0\n\n/-- Sum the actual labels of the cycle vertices of signed internal weight a. -/\ndef ThreeNodeOrnament.labelSum {p L : ℕ} [NeZero L] (n : ℕ)\n    (offset : ThreeNodeOrnament.Positions p L → ℤ) (a : ℤ) : ℤ :=\n  ∑ x ∈ Finset.univ.filter (fun x => ThreeNodeOrnament.cycleWeight offset x = a),\n    ((n : ℤ) + offset x)\n\n/-- Feasible lengths for p disjoint cycles at exactly three sites under the unshifted sum.\nThe base order n is existential. An edgeless base realizes any balanced labeling. -/\ndef ThreeNodeOrnament.feasibleLengths (p : ℕ) : Set ℕ :=\n  {L | ∃ hL : 3 ≤ L, letI : NeZero L := ⟨by omega⟩\n    ∃ (n : ℕ) (offset : ThreeNodeOrnament.Positions p L → ℤ),\n      Set.BijOn offset Set.univ\n        (Set.Icc (1 : ℤ) (Fintype.card (ThreeNodeOrnament.Positions p L) : ℤ)) ∧\n      (ThreeNodeOrnament.attachmentLabels offset).card = 3 ∧\n      ∀ a ∈ ThreeNodeOrnament.attachmentLabels offset,\n        a ≤ (n : ℤ) ∧\n          ThreeNodeOrnament.labelSum n offset a = ThreeNodeOrnament.labelSum n offset (-a)}\n\n/-- Exact minimum lengths for one, two and three directed cycles. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast (ThreeNodeOrnament.feasibleLengths 1) 12 ∧\n    IsLeast (ThreeNodeOrnament.feasibleLengths 2) 6 ∧\n    IsLeast (ThreeNodeOrnament.feasibleLengths 3) 4\n",
+    "state": "preparing",
+    "target_digest": "0661e471c5b2edbc328c2777300d825386a343eba20d4ccb889df701800ca3da"
+  },
+  "target_id": "proposition"
+}
