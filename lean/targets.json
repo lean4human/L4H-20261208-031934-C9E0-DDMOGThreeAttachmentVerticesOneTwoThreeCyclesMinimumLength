@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-031934-C9E0-DDMOGThreeAttachmentVerticesOneTwoThreeCyclesMinimumLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $p\\in\\{1,2,3\\}$, take the disjoint union of $p$ directed cycles of common length $L\\ge 3$. It is feasible if it can be attached by the unshifted weighted sum to some finite difference distance magic oriented graph with exactly three base vertices incident to the added arcs, and the combined labeling is difference distance magic. Determine the least feasible $L$ in each case. The claimed values for $p=1,2,3$ are $12,6,4$, respectively. Prove that each length is attained and every feasible length in its case is at least that value.",
+          "title": "Minimum common cycle lengths with exactly three attachment vertices and one, two or three directed cycles",
+          "value": "Determines the shortest common cycle length for each of the three smallest cycle counts at exactly three attachment vertices. Equality in every case is witnessed with twelve cycle vertices, and the balance restrictions force the sharp lower bounds over all base orders."
+        },
+        "zh": {
+          "statement": "对每个 $p\\in\\{1,2,3\\}$，取 $p$ 条顶点互不相交的有向循环，公用长度为 $L\\ge3$。若能以无平移加权和将它们接到某个有限差分距离魔术有向图上，使底图恰有三个顶点与新增弧关联，并且合并后的标号仍是差分距离魔术标号，则称该长度可行。求每种情形的最小可行长度。所求证的值对 $p=1,2,3$ 分别为 $12,6,4$。证明各值均可达到，并且对应情形下任何可行长度都至少为该值。",
+          "title": "恰有三个连接点且有一条、两条或三条有向循环时的最小公用循环长度",
+          "value": "确定恰有三个连接点时，循环个数分别为一、二、三的最小公用循环长度。三种情形均由含十二个循环顶点的构造达到下界，平衡约束给出了对所有底图阶都成立的尖锐下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, Question 1.10 with s = 3 and p in {1, 2, 3}, under Definitions 1.4–1.5.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10. Their Theorem 2.1 attains length six for two cycles with three attachment vertices. Corollary 2.3 determines the least length for four cycles with three attachment vertices. For the cases of one, two or three cycles, the fixed TrureTuring declaration threeNode_minimum_lengths establishes all three exact minima, including the lower bounds over every base order.",
+        "revision": "01f8dbda3d7795b1fac6bd2648f539ab7df9350e",
+        "sha256": "b751d746f31b51609d08e951b121c2dc48581ed947d38fd4da2ce7706e3f1cd1"
+      },
+      "state": "preparing",
+      "target_digest": "0661e471c5b2edbc328c2777300d825386a343eba20d4ccb889df701800ca3da"
+    }
+  }
 }
