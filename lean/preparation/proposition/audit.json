@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "L = 3 is included. Lengths 0, 1 and 2 are outside the simple directed cycle domain.",
+      "clause": "cycle-domain",
+      "conclusion": "The target compares common lengths for the exact disjoint union requested.",
+      "definitions": "Each of the p rows represents one directed cycle. Fin L arithmetic takes predecessors and successors modulo L.",
+      "dependencies": "Fin, finite products and modular arithmetic.",
+      "hypotheses": "Every row has exactly L positions and the rows are disjoint.",
+      "nonvacuity": "The length-three directed cycle has distinct predecessor and successor positions.",
+      "quantifiers": "The requested cycle counts are p = 1, 2, 3. Feasibility ranges over natural L ≥ 3.",
+      "scope_and_credit": "Question 1.10 at #S1.Thmtheorem10 and the cycle convention in §1.2. Scope s = 3 and p ∈ {1,2,3}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The magnitude constraint forces n ≥ 3. For L ≥ 3, predecessor and successor labels are distinct, so internal weights are nonzero.",
+      "clause": "base-and-labels",
+      "conclusion": "The joined labels cover 1 through n+pL without repeats.",
+      "definitions": "Actual labels are n + offset. The built-in finite cardinality is pL.",
+      "dependencies": "Set.BijOn, integer intervals, and the graph correspondence in the pinned TrureTuring module.",
+      "hypotheses": "The offset function is a bijection onto 1 through pL, and base labels range from 1 through n.",
+      "nonvacuity": "An edgeless base with the consecutive labels is DDM. The checked witnesses have n = 5, 4 and 3.",
+      "quantifiers": "Feasibility existentially quantifies a natural base order n and a global offset function.",
+      "scope_and_credit": "Definition 1.5 uses disjoint label intervals with consecutive positive labels. No connectivity constraint enters this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero contributes no attachment. A magnitude equal to n is allowed.",
+      "clause": "weights-and-sites",
+      "conclusion": "Positive weights add a cycle-to-base arc, negative weights add a base-to-cycle arc, and each attached cycle vertex has zero joined weight.",
+      "definitions": "The weight is the predecessor label minus the successor label. The summand n cancels in this difference. Each nonzero magnitude a selects base label a.",
+      "dependencies": "The target defines cycleWeight and attachmentLabels with Fin arithmetic, image and erase 0.",
+      "hypotheses": "The offset is consecutive and bijective, L ≥ 3, and the unshifted join acts on the computed internal weights.",
+      "nonvacuity": "At p = 1, 2, 3 the witnesses use sites {2,3,5}, {1,3,4} and {1,2,3} respectively.",
+      "quantifiers": "The absolute-weight condition applies at every active magnitude. There are exactly three distinct such values.",
+      "scope_and_credit": "Definitions 1.1 and 1.4 give the signed orientation convention. Definition 1.5 counts distinct incident base vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inactive magnitudes add no arcs. Finite positive labels exclude a nonempty sign class balancing an empty one.",
+      "clause": "signed-balance",
+      "conclusion": "The DDM constant is zero on a nonempty graph with positive labels. Balance is necessary and sufficient for the sum to preserve that condition.",
+      "definitions": "Each summand is the actual label n + offset. These signed-class sums give the change in weight at base label a.",
+      "dependencies": "Theorem 1.7 gives sufficiency. Weight cancellation gives necessity. WeightedSum.exists_cycleLabel_iff_attachment proves both directions in Lean.",
+      "hypotheses": "The base is DDM and the attachment is unshifted. Every arc contributes oppositely to the label-weighted sum of the vertex weights.",
+      "nonvacuity": "At every active magnitude in the three verified examples the actual-label sums balance.",
+      "quantifiers": "For every active magnitude a, compare the full sums at weights +a and -a.",
+      "scope_and_credit": "Definitions 1.1–1.5 and Theorem 1.7. The target uses actual labels for balance across all base orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound pL ≥ 12 excludes L = 3 through 11 for p = 1, L = 3 through 5 for p = 2, and L = 3 for p = 3.",
+      "clause": "least-lengths",
+      "conclusion": "The least feasible lengths at p = 1, 2 and 3 are 12, 6 and 4.",
+      "definitions": "IsLeast combines a witness with a universal comparison on the same feasible set.",
+      "dependencies": "At TrureTuring commit 16ce4fe3b8422b0542e46736327f4bcae9168545, threeNode_minimum_lengths proves the three IsLeast claims. The adapter transfers them through the graph correspondence.",
+      "hypotheses": "Membership is the weighted-sum feasibility relation checked above, with n existential.",
+      "nonvacuity": "Actual labels on edgeless bases of orders 5, 4 and 3 attain the three lengths.",
+      "quantifiers": "The three conjunctions require membership at the stated values and a lower bound for every feasible natural length.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.10 and give the two-cycle witness at length six in Theorem 2.1. Corollary 2.3 gives the minimum at p = 4. TrureTuring proves all three exact minima here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab6d3b811bb3f220de89ac729c8cae69c3372943a8d2413e5e9c6e4f1f548dd0",
+  "repository": "lean4human/L4H-20261208-031934-C9E0-DDMOGThreeAttachmentVerticesOneTwoThreeCyclesMinimumLength",
+  "reviewer_operation": "site-review-w4O8FvsHPKlOAiqonBnXN9jQ-ccf-Dp2otpZCYQIEBQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 1.10 in the fixed preprint and Definitions 1.1–1.5 give the exact optimization problem after selecting three attachment vertices and p in {1,2,3}. Theorem 1.7 and the vanishing DDM constant identify the signed balance conditions. The frozen bilingual readings and Lean target preserve the label domains and the existential base. The adapter checks both implications of the graph correspondence before transferring minima. The paper proves attainment at p = 2, L = 6. The pinned TrureTuring declaration adds the universal lower bound and all three equality witnesses.",
+  "source_digest": "b751d746f31b51609d08e951b121c2dc48581ed947d38fd4da2ce7706e3f1cd1",
+  "target_id": "proposition"
+}
